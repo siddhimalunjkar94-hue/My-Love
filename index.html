@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+.bigQuote{
+  font-size:22px;
+  line-height:1.8;
+  max-width:650px;
+  margin:auto;
+  margin-top:20px;
+  color:#ffd6e7;
+}
+
+.letterBox{
+  margin-top:25px;
+  padding:20px;
+  background:rgba(255,255,255,0.15);
+  border-radius:15px;
+  backdrop-filter:blur(6px);
+  max-width:500px;
+  margin-left:auto;
+  margin-right:auto;
+  display:none;
+  animation:fadeIn 0.5s ease-in;
+}
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width:768px){
+
+  h1{
+    font-size:26px;
+  }
+
+  p{
+    font-size:16px;
+    padding:0 10px;
+  }
+
+  button{
+    width:80%;
+    font-size:16px;
+  }
+
+  .photo{
+    width:85%;
+  }
+
+  .section{
+    padding:60px 15px;
+  }
+
+}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  background:url('bg.jpg') no-repeat center center/cover;
+}
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.25);
+  z-index:-1;
+}
+.section{padding:80px 20px;display:none;}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:white;
+  color:#ff4d88;
+  font-size:18px;
+  margin-top:20px;
+  cursor:pointer;
+}
+.photo{width:220px;border-radius:20px;margin:10px;}
+input{padding:10px;border-radius:10px;border:none;}
+
+/* Floating hearts */
+.heart{position:fixed;bottom:-10px;font-size:20px;animation:float 6s linear infinite;}
+@keyframes float{to{transform:translateY(-110vh);}}
+
+/* Love rain text */
+.loveDrop{position:fixed;top:-20px;font-size:18px;color:#ffb6c1;animation:fallLove linear forwards;}
+@keyframes fallLove{to{transform:translateY(110vh);opacity:0;}}
+
+/* Sparkle cursor */
+.sparkle{position:fixed;font-size:14px;pointer-events:none;}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+<h1>Enter Password 💌</h1>
+<input type="password" id="pass"><br><br>
+<button onclick="checkPass()">Unlock ❤️</button>
+</div>
+
+<div id="main" style="display:none;">
+
+<div class="section" id="home">
+<h1>Happy Valentine’s Day ❤️</h1>
+<p>I made this only for you.</p>
+<button onclick="nextSection()">Start 💖</button>
+</div>
+<div class="section">
+<h1>Read This Slowly 💖</h1>
+
+<p class="bigQuote">
+You walked into my life so quietly,<br> but you changed everything so loudly.<br> With you, ordinary days feel magical,<br> and even silence feels full of comfort.<br> You are my safe place,<br> my favorite notification,<br> my calm after every storm.<br> If forever exists,<br> I want it to be with you.<br>Being with you is like living in a romantic dream I never want to wake up from. Thank you for making my world such an awesome place, and for filling my life with so much joy and love. I love you more than words can say<br>I swear I couldn't love you more than I do right now, and yet I know I will tomorrow. You are the best decision I've ever made, and I'm so lucky to share this journey with you. Happy Valentine's Day to my soulmate🫶😚
+</p>
+
+<button onclick="nextSection()">Next 💘</button>
+</div>
+
+<div class="section">
+<h1>Our Memories 📸</h1>
+<img id="slide" src="photo1.jpg" class="photo"><br>
+<button onclick="nextSection()">Next 💘</button>
+</div>
+
+<div class="section">
+<h1>Reasons I Love You 💞</h1>
+<p id="counter">0</p>
+<button onclick="countLove()">Tap Me ❤️</button>
+<button onclick="nextSection()">Next 💘</button>
+</div>
+
+<div class="section">
+<h1>Love Dice 🎲</h1>
+<button onclick="rollDice()">Roll</button>
+<p id="dice"></p>
+<button onclick="nextSection()">Next 💘</button>
+</div>
+
+<div class="section">
+<h1>Our Future Dreams 🌈</h1>
+<p>✈️ Travel together</p>
+<p>🏠 Build a home</p>
+<p>💑 Stay forever</p>
+<button onclick="nextSection()">Next 💘</button>
+</div>
+
+<div class="section">
+<h1>Open When… 💌</h1>
+<button onclick="alert('Read when you miss me.If you miss me, close your eyes and smile. Somewhere, I’m thinking of you too. Distance can never change what we feel ❤️😚 ')">You Miss Me</button>
+<button onclick="alert('Read when you feel sad.When you feel sad, remember you are deeply loved.You are stronger than you think,and I’m always on your side Even when you're angry, you're still my favorite person.Take a deep breath, I’m not going anywhere🫶💖')">You Feel Sad</button>
+
+
+<button onclick="nextSection()">Next 💘</button>
+</div>
+
+<div class="section">
+<h1>Forever Us 💍</h1>
+<button onclick="alert('I Love You Forever and ever and ever 💘')">YES 💖</button>
+</div>
+
+<button onclick="playVoice()">Hear My Voice 🎤</button>
+</div>
+
+<audio id="bgmusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="voiceNote">
+  <source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Password
+function checkPass(){
+ if(pass.value==="1106"){
+  login.style.display="none";
+  main.style.display="block";
+  home.style.display="block";
+ }
+}
+
+// Section flow
+let sections=document.querySelectorAll(".section");
+let current=0;
+function nextSection(){
+ sections[current].style.display="none";
+ current++;
+ if(current<sections.length) sections[current].style.display="block";
+}
+
+// Music after first click
+document.body.addEventListener("click",()=>bgmusic.play(),{once:true});
+
+// Slideshow
+let pics=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg","photo7.jpg","photo8.jpg","photo9.jpg","photo10.jpg"];
+let index=0;
+setInterval(()=>{
+ index=(index+1)%pics.length;
+ slide.src=pics[index];
+},2000);
+
+// Love counter
+let c=0;
+function countLove(){c++;counter.innerText=c;}
+
+// Dice game
+function rollDice(){
+ let msgs=["Hug me 🤗","Kiss me 😘","Tell a secret ❤️","Hold hands 💕"];
+ dice.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+// Voice
+function playVoice(){voiceNote.play();}
+
+// Sparkle cursor
+document.addEventListener("mousemove",e=>{
+ let s=document.createElement("div");
+ s.className="sparkle";
+ s.innerHTML="✨";
+ s.style.left=e.clientX+"px";
+ s.style.top=e.clientY+"px";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),500);
+});
+
+// Floating hearts
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.innerHTML="❤️";
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},400);
+
+// I love you rain
+setInterval(()=>{
+ let drop=document.createElement("div");
+ drop.className="loveDrop";
+ drop.innerText="I Love You ❤️";
+ drop.style.left=Math.random()*100+"vw";
+ drop.style.animationDuration=(Math.random()*3+2)+"s";
+ document.body.appendChild(drop);
+ setTimeout(()=>drop.remove(),5000);
+},600);
+</script>
+
+</body>
+</html>
